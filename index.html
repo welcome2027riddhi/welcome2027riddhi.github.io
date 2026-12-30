@@ -44,25 +44,22 @@
       user-select: none;
     }
 
-    /* Full-Screen Custom Background Photo Layer */
+    /* Full-Screen Background Photo Layer (BG.JPEG) */
     #custom-bg-layer {
       position: fixed;
       inset: -16px;
       z-index: 0;
+      background-image: url('BG.JPEG');
       background-size: cover;
       background-position: var(--bg-pos);
       background-repeat: no-repeat;
       filter: blur(var(--bg-blur));
-      opacity: 0;
+      opacity: 1;
       transition: opacity 0.8s ease, filter 0.3s ease, background-position 0.4s ease;
       pointer-events: none;
     }
 
-    #custom-bg-layer.has-photo {
-      opacity: 1;
-    }
-
-    /* Adjustable Dark Vignette & Twilight Overlay */
+    /* Dark Vignette & Twilight Overlay */
     #bg-vignette {
       position: fixed;
       inset: 0;
@@ -84,7 +81,7 @@
       pointer-events: none;
     }
 
-    /* Top Floating Controls */
+    /* Top Floating Controls (Music only — Customize button removed) */
     .top-bar {
       position: fixed;
       top: 0;
@@ -93,7 +90,7 @@
       z-index: 40;
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: flex-end;
       padding: 14px 18px;
       pointer-events: none;
     }
@@ -126,12 +123,6 @@
       border-color: var(--blush);
       box-shadow: 0 4px 24px rgba(255, 94, 156, 0.45);
       transform: translateY(-1px);
-    }
-
-    .icon-pill.hidden-btn {
-      opacity: 0;
-      pointer-events: none;
-      transform: scale(0.88);
     }
 
     .eq-dot {
@@ -617,6 +608,7 @@
       flex-direction: column;
       align-items: center;
       gap: 18px;
+      text-align: center;
     }
 
     .gallery-grid {
@@ -655,7 +647,6 @@
       position: relative;
     }
 
-    .polaroid-frame svg,
     .polaroid-frame img {
       width: 100%;
       height: 100%;
@@ -667,37 +658,15 @@
       margin-top: 10px;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+      justify-content: center;
     }
 
     .polaroid-caption {
       font-family: var(--font-serif);
       font-style: italic;
-      font-size: 0.88rem;
+      font-size: 0.92rem;
       color: #4f2038;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .add-photo-mini {
-      flex-shrink: 0;
-      padding: 4px 9px;
-      border-radius: 999px;
-      border: 1px solid rgba(214, 40, 110, 0.35);
-      background: rgba(255, 94, 156, 0.12);
-      color: #b81d5c;
-      font-family: var(--font-sans);
-      font-size: 0.68rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .add-photo-mini:hover {
-      background: #ff5e9c;
-      color: #ffffff;
+      text-align: center;
     }
 
     /* Stage 6: 2027 Wishes & Promises Flip Cards */
@@ -866,7 +835,7 @@
       box-shadow: 0 0 12px rgba(255, 94, 156, 0.75);
     }
 
-    /* Modals */
+    /* Lightbox Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -888,108 +857,6 @@
       visibility: visible;
     }
 
-    .modal-panel {
-      width: 100%;
-      max-width: 480px;
-      max-height: 88vh;
-      overflow-y: auto;
-      background: rgba(26, 9, 38, 0.94);
-      border: 1px solid rgba(255, 143, 188, 0.4);
-      border-radius: 22px;
-      padding: 22px;
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65), 0 0 36px rgba(255, 94, 156, 0.25);
-    }
-
-    .modal-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 16px;
-    }
-
-    .modal-title {
-      font-family: var(--font-serif);
-      font-size: 1.24rem;
-      color: var(--pearl);
-    }
-
-    .modal-close {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      border: 1px solid rgba(255, 143, 188, 0.35);
-      background: rgba(255, 94, 156, 0.14);
-      color: var(--pearl);
-      font-size: 1rem;
-      cursor: pointer;
-    }
-
-    .ctrl-group {
-      margin-bottom: 15px;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-
-    .ctrl-label {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.76rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--gold);
-    }
-
-    .ctrl-input {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 143, 188, 0.35);
-      background: rgba(11, 5, 20, 0.72);
-      color: var(--pearl);
-      font-family: var(--font-sans);
-      font-size: 0.84rem;
-    }
-
-    .ctrl-slider {
-      width: 100%;
-      accent-color: var(--blush);
-      cursor: pointer;
-    }
-
-    .toggle-row {
-      display: flex;
-      gap: 8px;
-    }
-
-    .toggle-chip {
-      flex: 1;
-      padding: 9px 12px;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 143, 188, 0.35);
-      background: rgba(11, 5, 20, 0.6);
-      color: var(--pearl);
-      font-size: 0.8rem;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .toggle-chip.active {
-      background: linear-gradient(135deg, var(--blush), var(--blush-deep));
-      border-color: rgba(255, 224, 238, 0.6);
-      font-weight: 500;
-    }
-
-    .modal-actions {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-top: 18px;
-      flex-wrap: wrap;
-    }
-
-    /* Lightbox */
     .lightbox-box {
       max-width: 660px;
       width: 100%;
@@ -1008,7 +875,6 @@
       background: #1b0724;
     }
 
-    .lightbox-media svg,
     .lightbox-media img {
       width: 100%;
       height: 100%;
@@ -1039,7 +905,7 @@
       cursor: pointer;
     }
 
-    /* Toast Message (replaces alert) */
+    /* Toast Message */
     .toast {
       position: fixed;
       bottom: 66px;
@@ -1096,17 +962,16 @@
   </style>
 </head>
 <body>
-  <!-- Custom Full-Screen Background Photo + Vignette + Ambient Canvas -->
+  <!-- Background Audio (music.audio) -->
+  <audio id="bg-music" src="music.audio" loop preload="auto"></audio>
+
+  <!-- Full-Screen Background Photo (BG.JPEG) + Vignette + Ambient Canvas -->
   <div id="custom-bg-layer"></div>
   <div id="bg-vignette"></div>
   <canvas id="ambient-canvas"></canvas>
 
-  <!-- Top Controls -->
+  <!-- Top Controls (Customize button removed) -->
   <header class="top-bar">
-    <button class="icon-pill" id="customizer-btn" type="button" title="Customize Background & Music">
-      <span>📷</span>
-      <span>Background</span>
-    </button>
     <button class="icon-pill" id="music-toggle" type="button">
       <span class="eq-dot"></span>
       <span id="music-label">Music Off ♫</span>
@@ -1183,719 +1048,496 @@
   <!-- Stage 3: Interactive 3D Pink Envelope -->
   <section class="stage" id="stage-3">
     <div class="envelope-wrap">
-      <div class="tracked-label">A LITTLE NOTE FOR YOU</div>
-      <h2 class="script-glow" style="font-size: clamp(2.6rem, 7vw, 4rem);">Sealed With Love</h2>
-      <div class="envelope-scene" id="envelope-trigger">
+      <div class="tracked-label">A NOTE FOR YOU</div>
+      <h2 class="script-glow" style="font-size: clamp(2.2rem, 6vw, 3.4rem);">Tap to Open Your Letter 💌</h2>
+      <div class="envelope-scene" id="envelope-scene">
         <div class="envelope-3d" id="envelope-3d">
           <div class="env-letter">
-            <div class="env-letter-text">Dearest <span class="her-name">Riddhi Singh</span> ♡</div>
+            <div class="env-letter-text">For Riddhi ❤️</div>
           </div>
           <div class="env-pocket"></div>
-          <div class="env-address">To: <span class="her-name">Riddhi Singh</span></div>
           <div class="env-flap">
             <div class="env-flap-face"></div>
           </div>
           <div class="wax-seal" id="wax-seal">♥</div>
+          <div class="env-address">To: Riddhi Singh</div>
         </div>
       </div>
-      <button class="btn-primary" id="envelope-btn" type="button">💌 Tap to Break the Seal ✨</button>
+      <button class="btn-glass" id="open-letter-btn" type="button">Open Envelope ✨</button>
     </div>
   </section>
 
   <!-- Stage 4: Love Letter Stationery -->
   <section class="stage stage-scrollable" id="stage-4">
-    <div style="display:flex; flex-direction:column; align-items:center; gap:22px; width:100%;">
-      <div class="stationery-card">
-        <div class="stationery-inner">
-          <h2 class="letter-heading">Dearest <span class="her-name">Riddhi Singh</span>,</h2>
-          <div class="letter-body">
-            <p class="stagger-item">As the clock strikes midnight and welcomes 2027, my first and favorite wish is simply for your endless happiness.</p>
-            <p class="stagger-item">Thank you for filling my days with laughter, gentle warmth, and the kind of peace that makes everything feel brighter just by having you around.</p>
-            <p class="stagger-item">May this new year bring you every dream your heart holds, countless reasons to smile, and unforgettable moments we’ll treasure forever.</p>
-            <p class="stagger-item"><strong>Happy New Year 2027, <span class="her-name">Riddhi Singh</span>!</strong></p>
-          </div>
-          <div class="letter-sign">Yours, <span class="your-name">Ankit</span> ❤️</div>
+    <div class="stationery-card">
+      <div class="stationery-inner">
+        <div class="letter-heading">Dearest Riddhi Singh,</div>
+        <div class="letter-body">
+          <p>As the clock ticks closer to 2027, I find myself grateful for every single moment, laugh, and memory we have shared. You make ordinary days feel warm and bright.</p>
+          <p>Thank you for your kindness, your patience, and the effortless way you bring joy into my life. Looking ahead to this new year, my favorite wish is simply to spend more time making unforgettable memories with you.</p>
+          <p>May 2027 bring you endless happiness, good health, exciting adventures, and everything your heart dreams of. I'm always cheering for you.</p>
         </div>
+        <div class="letter-sign">With all my heart, Always Yours ❤️</div>
       </div>
-      <button class="btn-primary" id="to-gallery-btn" type="button">View Our Memories →</button>
+    </div>
+    <div style="margin-top: 22px;">
+      <button class="btn-primary" id="to-gallery-btn" type="button">See Our Memories →</button>
     </div>
   </section>
 
-  <!-- Stage 5: Polaroid Memory Gallery -->
+  <!-- Stage 5: Polaroid Memory Gallery (PIC1.JPEG – PIC6.JPEG) -->
   <section class="stage stage-scrollable" id="stage-5">
     <div class="gallery-container">
-      <div class="tracked-label">CAPTURED MOMENTS</div>
-      <h2 class="script-glow" style="font-size: clamp(2.6rem, 7vw, 4.2rem); text-align:center;">Our Polaroid Memories</h2>
-      <p style="font-family:var(--font-serif); font-style:italic; color:var(--pearl-muted); text-align:center;">
-        Tap any frame to view full-screen, or add your own photos directly
-      </p>
-      <div class="gallery-grid" id="gallery-grid"></div>
-      <button class="btn-primary" id="to-wishes-btn" type="button">2027 Wishes & Promises →</button>
-    </div>
-  </section>
-
-  <!-- Stage 6: 2027 Wishes & Promises -->
-  <section class="stage stage-scrollable" id="stage-6">
-    <div class="wishes-container">
-      <div class="tracked-label">PROMISES FOR THE NEW YEAR</div>
-      <h2 class="script-glow" style="font-size: clamp(2.6rem, 7vw, 4.1rem);">Wishes for You in 2027 ✨</h2>
-      <p style="font-family:var(--font-serif); font-style:italic; color:var(--pearl-muted);">
-        Tap each glowing card to reveal a promise
-      </p>
-      <div class="wishes-grid" id="wishes-grid"></div>
-      <button class="btn-primary" id="to-finale-btn" type="button">Launch Fireworks Finale 🎆</button>
-    </div>
-  </section>
-
-  <!-- Stage 7: Interactive Fireworks Finale -->
-  <section class="stage" id="stage-7">
-    <div class="finale-wrap">
-      <div class="tracked-label">WELCOME 2027</div>
-      <h2 class="script-glow finale-title">Happy New Year 2027,<br /><span class="her-name">Riddhi Singh</span>! ❤️</h2>
-      <p class="finale-sub">With all my love, <span class="your-name">Ankit</span></p>
-      <div class="finale-hint">TAP ANYWHERE FOR MORE FIREWORKS ✨</div>
-      <button class="btn-glass" id="replay-btn" type="button">Replay Surprise ↺</button>
-    </div>
-  </section>
-
-  <!-- Bottom Progress Indicator Dots -->
-  <nav class="progress-bar" id="progress-bar" aria-label="Stage navigation"></nav>
-
-  <!-- Background & Photo Customizer Modal -->
-  <div class="modal-backdrop" id="customizer-modal">
-    <div class="modal-panel">
-      <div class="modal-head">
-        <h3 class="modal-title">📷 Background & Surprise Settings</h3>
-        <button class="modal-close" id="customizer-close" type="button">✕</button>
-      </div>
-
-      <div class="ctrl-group">
-        <label class="ctrl-label" for="bg-file-input">
-          <span>Upload Background Photo</span>
-          <span id="bg-status" style="color:var(--blush-soft);">Default Sky</span>
-        </label>
-        <input class="ctrl-input" id="bg-file-input" type="file" accept="image/*" />
-      </div>
-
-      <div class="ctrl-group">
-        <label class="ctrl-label" for="overlay-slider">
-          <span>Dark Vignette / Readability</span>
-          <span id="overlay-val">58%</span>
-        </label>
-        <input class="ctrl-slider" id="overlay-slider" type="range" min="15" max="88" value="58" />
-      </div>
-
-      <div class="ctrl-group">
-        <label class="ctrl-label" for="blur-slider">
-          <span>Background Soft Blur</span>
-          <span id="blur-val">2px</span>
-        </label>
-        <input class="ctrl-slider" id="blur-slider" type="range" min="0" max="12" value="2" />
-      </div>
-
-      <div class="ctrl-group">
-        <div class="ctrl-label"><span>Photo Focus Position</span></div>
-        <div class="toggle-row">
-          <button class="toggle-chip active" id="pos-center" type="button">Center Focus</button>
-          <button class="toggle-chip" id="pos-top" type="button">Top Focus (Faces)</button>
+      <div class="tracked-label">FAVORITE MOMENTS</div>
+      <h2 class="script-glow" style="font-size: clamp(2.2rem, 6vw, 3.4rem);">Captured Memories With You 📸</h2>
+      <div class="gallery-grid" id="gallery-grid">
+        <div class="polaroid">
+          <div class="polaroid-frame" data-src="PIC1.JPEG" data-caption="Memory 1 — Your brightest smile ✨">
+            <img src="PIC1.JPEG" alt="Memory 1" loading="lazy" />
+          </div>
+          <div class="polaroid-footer">
+            <span class="polaroid-caption">Memory 1 — Your brightest smile ✨</span>
+          </div>
+        </div>
+        <div class="polaroid">
+          <div class="polaroid-frame" data-src="PIC2.JPEG" data-caption="Memory 2 — Golden moments together 💖">
+            <img src="PIC2.JPEG" alt="Memory 2" loading="lazy" />
+          </div>
+          <div class="polaroid-footer">
+            <span class="polaroid-caption">Memory 2 — Golden moments together 💖</span>
+          </div>
+        </div>
+        <div class="polaroid">
+          <div class="polaroid-frame" data-src="PIC3.JPEG" data-caption="Memory 3 — Laughter I never forget 🌸">
+            <img src="PIC3.JPEG" alt="Memory 3" loading="lazy" />
+          </div>
+          <div class="polaroid-footer">
+            <span class="polaroid-caption">Memory 3 — Laughter I never forget 🌸</span>
+          </div>
+        </div>
+        <div class="polaroid">
+          <div class="polaroid-frame" data-src="PIC4.JPEG" data-caption="Memory 4 — Pure magic in one frame 🌙">
+            <img src="PIC4.JPEG" alt="Memory 4" loading="lazy" />
+          </div>
+          <div class="polaroid-footer">
+            <span class="polaroid-caption">Memory 4 — Pure magic in one frame 🌙</span>
+          </div>
+        </div>
+        <div class="polaroid">
+          <div class="polaroid-frame" data-src="PIC5.JPEG" data-caption="Memory 5 — My favorite place to be ❤️">
+            <img src="PIC5.JPEG" alt="Memory 5" loading="lazy" />
+          </div>
+          <div class="polaroid-footer">
+            <span class="polaroid-caption">Memory 5 — My favorite place to be ❤️</span>
+          </div>
+        </div>
+        <div class="polaroid">
+          <div class="polaroid-frame" data-src="PIC6.JPEG" data-caption="Memory 6 — Here's to many more in 2027 🥂">
+            <img src="PIC6.JPEG" alt="Memory 6" loading="lazy" />
+          </div>
+          <div class="polaroid-footer">
+            <span class="polaroid-caption">Memory 6 — Here's to many more in 2027 🥂</span>
+          </div>
         </div>
       </div>
-
-      <div class="ctrl-group">
-        <label class="ctrl-label" for="music-file-input"><span>Custom Background Music (MP3)</span></label>
-        <input class="ctrl-input" id="music-file-input" type="file" accept="audio/*" />
-      </div>
-
-      <div class="modal-actions">
-        <button class="btn-glass" id="reset-bg-btn" type="button" style="padding:9px 16px; font-size:0.78rem;">Reset Photo</button>
-        <button class="btn-glass" id="presentation-btn" type="button" style="padding:9px 16px; font-size:0.78rem;">Hide Button (Present)</button>
-        <button class="btn-primary" id="customizer-done" type="button" style="padding:9px 20px; font-size:0.82rem;">Done ✨</button>
-      </div>
+      <button class="btn-primary" id="to-wishes-btn" type="button">2027 Wishes →</button>
     </div>
-  </div>
+  </section>
 
-  <!-- Polaroid Lightbox Modal -->
+  <!-- Stage 6: 2027 Wishes & Promises Flip Cards -->
+  <section class="stage stage-scrollable" id="stage-6">
+    <div class="wishes-container">
+      <div class="tracked-label">MY WISHES FOR US</div>
+      <h2 class="script-glow" style="font-size: clamp(2.2rem, 6vw, 3.4rem);">Promises for 2027 ✨</h2>
+      <div class="wishes-grid">
+        <div class="flip-card">
+          <div class="flip-inner">
+            <div class="flip-face">
+              <div class="wish-star">🌟</div>
+              <div class="wish-front-title">Endless Laughter</div>
+              <div class="wish-tap-hint">Tap to reveal</div>
+            </div>
+            <div class="flip-face flip-back">
+              <p class="wish-back-text">May 2027 be filled with late-night jokes, silly moments, and smiles that make every room glow.</p>
+            </div>
+          </div>
+        </div>
+        <div class="flip-card">
+          <div class="flip-inner">
+            <div class="flip-face">
+              <div class="wish-star">💫</div>
+              <div class="wish-front-title">Always By Your Side</div>
+              <div class="wish-tap-hint">Tap to reveal</div>
+            </div>
+            <div class="flip-face flip-back">
+              <p class="wish-back-text">Through every high and every quiet day, I promise to listen, support you, and celebrate every win.</p>
+            </div>
+          </div>
+        </div>
+        <div class="flip-card">
+          <div class="flip-inner">
+            <div class="flip-face">
+              <div class="wish-star">🌹</div>
+              <div class="wish-front-title">New Adventures</div>
+              <div class="wish-tap-hint">Tap to reveal</div>
+            </div>
+            <div class="flip-face flip-back">
+              <p class="wish-back-text">Here's to discovering new places, chasing big dreams, and turning our favorite plans into memories.</p>
+            </div>
+          </div>
+        </div>
+        <div class="flip-card">
+          <div class="flip-inner">
+            <div class="flip-face">
+              <div class="wish-star">❤️</div>
+              <div class="wish-front-title">Growing Together</div>
+              <div class="wish-tap-hint">Tap to reveal</div>
+            </div>
+            <div class="flip-face flip-back">
+              <p class="wish-back-text">No matter what the year brings, my promise is to keep choosing kindness, honesty, and you every day.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button class="btn-primary" id="to-finale-btn" type="button">Celebrate 2027 🎆</button>
+    </div>
+  </section>
+
+  <!-- Stage 7: Fireworks Finale -->
+  <section class="stage" id="stage-7">
+    <div class="finale-wrap">
+      <div class="tracked-label">CHEERS TO A BRAND NEW YEAR</div>
+      <h2 class="script-glow finale-title">Happy New Year 2027, Riddhi Singh! 🎆</h2>
+      <p class="finale-sub">May this year be as unforgettable and radiant as you are.</p>
+      <p class="finale-hint">Tap anywhere for fireworks ✨</p>
+      <button class="btn-glass" id="replay-btn" type="button">Replay from Start ↺</button>
+    </div>
+  </section>
+
+  <!-- Bottom Progress Dots -->
+  <nav class="progress-bar" aria-label="Stages">
+    <button class="prog-dot active" data-stage="1" aria-label="Stage 1"></button>
+    <button class="prog-dot" data-stage="2" aria-label="Stage 2"></button>
+    <button class="prog-dot" data-stage="3" aria-label="Stage 3"></button>
+    <button class="prog-dot" data-stage="4" aria-label="Stage 4"></button>
+    <button class="prog-dot" data-stage="5" aria-label="Stage 5"></button>
+    <button class="prog-dot" data-stage="6" aria-label="Stage 6"></button>
+    <button class="prog-dot" data-stage="7" aria-label="Stage 7"></button>
+  </nav>
+
+  <!-- Lightbox Modal for Gallery Photos -->
   <div class="modal-backdrop" id="lightbox-modal">
     <div class="lightbox-box">
-      <button class="lightbox-close" id="lightbox-close" type="button">✕</button>
-      <div class="lightbox-media" id="lightbox-media"></div>
-      <div class="lightbox-caption" id="lightbox-caption"></div>
+      <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close">×</button>
+      <div class="lightbox-media">
+        <img id="lightbox-img" src="" alt="Memory preview" />
+      </div>
+      <p class="lightbox-caption" id="lightbox-caption"></p>
     </div>
   </div>
 
-  <!-- Hidden File Input for Polaroid Slots -->
-  <input type="file" id="polaroid-file-input" accept="image/*" style="display:none;" />
-
-  <!-- Subtle Toast Notification -->
+  <!-- Toast Notification -->
   <div class="toast" id="toast"></div>
 
   <script>
-    // =========================================================================
-    // TOP-LEVEL PERSONALIZATION CONFIG
-    // =========================================================================
-    const CONFIG = {
-      herName: "Riddhi Singh",
-      yourName: "Ankit",
-      backgroundImage: "bg.jpg", // Auto-loads if bg.jpg is in the same folder; falls back cleanly
-      musicFile: "music.mp3"     // Optional local MP3; falls back to built-in Web Audio melody
-    };
+    (function () {
+      const stages = Array.from(document.querySelectorAll('.stage'));
+      const dots = Array.from(document.querySelectorAll('.prog-dot'));
+      const music = document.getElementById('bg-music');
+      const musicToggle = document.getElementById('music-toggle');
+      const musicLabel = document.getElementById('music-label');
+      const toastEl = document.getElementById('toast');
+      let currentStage = 1;
+      let isMusicPlaying = false;
+      let fireworksTimer = null;
 
-    const state = {
-      stage: 1,
-      totalStages: 7,
-      musicPlaying: false,
-      customAudio: null,
-      envelopeOpened: false,
-      activePolaroidSlot: null,
-      polaroidPhotos: Array(6).fill(null)
-    };
-
-    const polaroidData = [
-      { caption: "Our Favorite Moment" },
-      { caption: "2026 Highlights" },
-      { caption: "Always Smiling" },
-      { caption: "Into 2027 Together" },
-      { caption: "Under the Stars" },
-      { caption: "Forever & Always" }
-    ];
-
-    const wishesData = [
-      { icon: "✨", title: "Promise #1", text: "To always celebrate your little wins and cheer the loudest for your biggest dreams in 2027." },
-      { icon: "🌙", title: "Promise #2", text: "To be your safe space on quiet nights and your favorite adventure on sunny days." },
-      { icon: "💖", title: "Promise #3", text: "To keep making you smile—even on the most ordinary days of the year." },
-      { icon: "🎆", title: "Wish for 2027", text: "May 2027 wrap you in joy, good health, endless peace, and all the love you deserve." }
-    ];
-
-    // Toast helper (replaces alert)
-    let toastTimer = null;
-    function showToast(msg) {
-      const el = document.getElementById("toast");
-      el.textContent = msg;
-      el.classList.add("show");
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
-    }
-
-    // Apply CONFIG names across the DOM
-    function applyConfigNames() {
-      document.querySelectorAll(".her-name").forEach(el => (el.textContent = CONFIG.herName));
-      document.querySelectorAll(".your-name").forEach(el => (el.textContent = CONFIG.yourName));
-    }
-
-    // Attempt to load CONFIG.backgroundImage automatically if present
-    const bgLayer = document.getElementById("custom-bg-layer");
-    function setBackgroundPhoto(src, labelText) {
-      bgLayer.style.backgroundImage = `url("${src}")`;
-      bgLayer.classList.add("has-photo");
-      document.getElementById("bg-status").textContent = labelText || "Custom Photo Active";
-    }
-
-    function tryAutoLoadBackground() {
-      if (!CONFIG.backgroundImage) return;
-      const img = new Image();
-      img.onload = () => setBackgroundPhoto(CONFIG.backgroundImage, "bg.jpg Loaded");
-      img.onerror = () => { /* Gracefully keep twilight starry sky */ };
-      img.src = CONFIG.backgroundImage;
-    }
-
-    // Polaroid SVG fallback artwork
-    function buildPolaroidSVG(idx) {
-      const palettes = [
-        ["#22082e", "#ff5e9c", "#ffd27d"],
-        ["#160726", "#ff8fbc", "#fff5f8"],
-        ["#2c0b33", "#d6286e", "#ffd27d"],
-        ["#120624", "#ff5e9c", "#9b5de5"],
-        ["#1e072b", "#ffd27d", "#ff8fbc"],
-        ["#26092e", "#ff5e9c", "#fff5f8"]
-      ];
-      const [bg, c1, c2] = palettes[idx % palettes.length];
-      return `<svg viewBox="0 0 320 240" xmlns="http://www.w3.org/2000/svg">
-        <defs><linearGradient id="pg${idx}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${bg}"/><stop offset="100%" stop-color="${c1}" stop-opacity="0.55"/></linearGradient></defs>
-        <rect width="320" height="240" fill="url(#pg${idx})"/>
-        <circle cx="240" cy="64" r="32" fill="${c2}" opacity="0.75"/>
-        <circle cx="80" cy="52" r="2.2" fill="#fff5f8"/><circle cx="150" cy="38" r="2" fill="#ffd27d"/><circle cx="190" cy="90" r="1.8" fill="#fff5f8"/>
-        <path d="M160 156 C160 156 122 130 122 104 C122 90 133 80 145 80 C152 80 157 84 160 90 C163 84 168 80 175 80 C187 80 198 90 198 104 C198 130 160 156 160 156 Z" fill="${c1}" opacity="0.88"/>
-      </svg>`;
-    }
-
-    // Render Polaroid Gallery
-    function renderGallery() {
-      const grid = document.getElementById("gallery-grid");
-      grid.innerHTML = "";
-      polaroidData.forEach((item, idx) => {
-        const card = document.createElement("div");
-        card.className = "polaroid";
-        const src = state.polaroidPhotos[idx];
-        card.innerHTML = `
-          <div class="polaroid-frame" data-idx="${idx}">
-            ${src ? `<img src="${src}" alt="${item.caption}" />` : buildPolaroidSVG(idx)}
-          </div>
-          <div class="polaroid-footer">
-            <span class="polaroid-caption">${item.caption}</span>
-            <button class="add-photo-mini" type="button" data-upload="${idx}">+ Add Photo</button>
-          </div>
-        `;
-        card.querySelector(".polaroid-frame").addEventListener("click", () => openLightbox(idx));
-        card.querySelector(".add-photo-mini").addEventListener("click", (e) => {
-          e.stopPropagation();
-          state.activePolaroidSlot = idx;
-          document.getElementById("polaroid-file-input").click();
-        });
-        grid.appendChild(card);
-      });
-    }
-
-    // Render 2027 Wishes Flip Cards
-    function renderWishes() {
-      const grid = document.getElementById("wishes-grid");
-      grid.innerHTML = "";
-      wishesData.forEach(w => {
-        const card = document.createElement("div");
-        card.className = "flip-card";
-        card.innerHTML = `
-          <div class="flip-inner">
-            <div class="flip-face">
-              <div class="wish-star">${w.icon}</div>
-              <div class="wish-front-title">${w.title}</div>
-              <div class="wish-tap-hint">Tap to Reveal</div>
-            </div>
-            <div class="flip-face flip-back">
-              <p class="wish-back-text">${w.text}</p>
-            </div>
-          </div>
-        `;
-        card.addEventListener("click", () => card.classList.toggle("flipped"));
-        grid.appendChild(card);
-      });
-    }
-
-    // Render Bottom Progress Dots
-    function renderProgressDots() {
-      const bar = document.getElementById("progress-bar");
-      bar.innerHTML = "";
-      for (let i = 1; i <= state.totalStages; i++) {
-        const dot = document.createElement("button");
-        dot.type = "button";
-        dot.className = "prog-dot" + (i === state.stage ? " active" : "");
-        dot.title = `Stage ${i}`;
-        dot.addEventListener("click", () => goToStage(i));
-        bar.appendChild(dot);
-      }
-    }
-
-    // Stage Navigation
-    function goToStage(num) {
-      state.stage = num;
-      document.querySelectorAll(".stage").forEach(s => s.classList.remove("active"));
-      const target = document.getElementById(`stage-${num}`);
-      if (target) {
-        target.scrollTop = 0;
-        target.classList.add("active");
-      }
-      document.querySelectorAll(".prog-dot").forEach((d, idx) => {
-        d.classList.toggle("active", idx + 1 === num);
-      });
-      if (num === 3) {
-        state.envelopeOpened = false;
-        document.getElementById("envelope-3d").classList.remove("opened");
-      }
-      if (num === 7) {
-        spawnFirework(window.innerWidth * 0.5, window.innerHeight * 0.3, true);
-      }
-    }
-
-    // Lightbox
-    function openLightbox(idx) {
-      const media = document.getElementById("lightbox-media");
-      const cap = document.getElementById("lightbox-caption");
-      const src = state.polaroidPhotos[idx];
-      media.innerHTML = src ? `<img src="${src}" alt="${polaroidData[idx].caption}" />` : buildPolaroidSVG(idx);
-      cap.textContent = polaroidData[idx].caption;
-      document.getElementById("lightbox-modal").classList.add("open");
-    }
-
-    // 3D Envelope Open + Wax Seal Burst
-    function openEnvelope() {
-      if (state.envelopeOpened) return;
-      state.envelopeOpened = true;
-      const env = document.getElementById("envelope-3d");
-      const seal = document.getElementById("wax-seal");
-      const rect = seal.getBoundingClientRect();
-      const cx = rect.left + rect.width / 2;
-      const cy = rect.top + rect.height / 2;
-      env.classList.add("opened");
-
-      for (let i = 0; i < 16; i++) {
-        const p = document.createElement("div");
-        p.className = "seal-particle";
-        p.textContent = i % 2 === 0 ? "♥" : "✦";
-        p.style.left = `${cx}px`;
-        p.style.top = `${cy}px`;
-        document.body.appendChild(p);
-        const angle = (Math.PI * 2 * i) / 16;
-        const dist = 52 + Math.random() * 58;
-        requestAnimationFrame(() => {
-          p.style.transform = `translate(${Math.cos(angle) * dist}px, ${Math.sin(angle) * dist}px) scale(0.4)`;
-          p.style.opacity = "0";
-        });
-        setTimeout(() => p.remove(), 950);
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => toastEl.classList.remove('show'), 2600);
       }
 
-      setTimeout(() => {
-        if (state.stage === 3) goToStage(4);
-      }, 1350);
-    }
-
-    // Live Countdown to Jan 1, 2027 00:00:00
-    function updateCountdown() {
-      const target = new Date("2027-01-01T00:00:00").getTime();
-      const diff = Math.max(0, target - Date.now());
-      const d = Math.floor(diff / 86400000);
-      const h = Math.floor((diff % 86400000) / 3600000);
-      const m = Math.floor((diff % 3600000) / 60000);
-      const s = Math.floor((diff % 60000) / 1000);
-      document.getElementById("cd-days").textContent = String(d).padStart(2, "0");
-      document.getElementById("cd-hours").textContent = String(h).padStart(2, "0");
-      document.getElementById("cd-mins").textContent = String(m).padStart(2, "0");
-      document.getElementById("cd-secs").textContent = String(s).padStart(2, "0");
-    }
-
-    // =========================================================================
-    // WEB AUDIO ROMANTIC ARPEGGIO + OPTIONAL MP3
-    // =========================================================================
-    let audioCtx = null;
-    let melodyTimer = null;
-    let noteStep = 0;
-    const notes = [
-      523.25, 659.25, 783.99, 987.77, 783.99, 659.25,
-      440.00, 523.25, 659.25, 880.00, 659.25, 523.25,
-      349.23, 440.00, 523.25, 698.46, 523.25, 440.00,
-      392.00, 493.88, 587.33, 783.99, 587.33, 493.88
-    ];
-
-    function playNote(freq) {
-      if (!audioCtx) return;
-      const now = audioCtx.currentTime;
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = "sine";
-      osc.frequency.setValueAtTime(freq, now);
-      gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.exponentialRampToValueAtTime(0.06, now + 0.04);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.45);
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start(now);
-      osc.stop(now + 1.5);
-    }
-
-    function startMusic() {
-      if (state.musicPlaying) return;
-      state.musicPlaying = true;
-      updateMusicUI();
-      if (state.customAudio) {
-        state.customAudio.play().catch(() => {});
-        return;
+      // Music Controls (uses music.audio)
+      function updateMusicUI(playing) {
+        isMusicPlaying = playing;
+        musicToggle.classList.toggle('playing', playing);
+        musicLabel.textContent = playing ? 'Music On ♫' : 'Music Off ♫';
       }
-      if (!audioCtx) {
-        const AC = window.AudioContext || window.webkitAudioContext;
-        audioCtx = new AC();
+
+      function tryPlayMusic(silent = false) {
+        music.play()
+          .then(() => updateMusicUI(true))
+          .catch(() => {
+            updateMusicUI(false);
+            if (!silent) showToast('Could not play music.audio — check file name & location.');
+          });
       }
-      if (audioCtx.state === "suspended") audioCtx.resume();
-      playNote(notes[noteStep % notes.length]);
-      noteStep++;
-      melodyTimer = setInterval(() => {
-        playNote(notes[noteStep % notes.length]);
-        noteStep++;
-      }, 620);
-    }
 
-    function stopMusic() {
-      state.musicPlaying = false;
-      updateMusicUI();
-      if (state.customAudio) state.customAudio.pause();
-      if (melodyTimer) {
-        clearInterval(melodyTimer);
-        melodyTimer = null;
-      }
-    }
-
-    function updateMusicUI() {
-      const btn = document.getElementById("music-toggle");
-      const label = document.getElementById("music-label");
-      btn.classList.toggle("playing", state.musicPlaying);
-      label.textContent = state.musicPlaying ? "Music On ♫" : "Music Off ♫";
-    }
-
-    // =========================================================================
-    // AMBIENT CANVAS: TWINKLING STARS, FLOATING PETALS & HEART FIREWORKS
-    // =========================================================================
-    const canvas = document.getElementById("ambient-canvas");
-    const ctx = canvas.getContext("2d");
-    const stars = [];
-    const petals = [];
-    const fireworks = [];
-
-    function resizeCanvas() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-    }
-
-    for (let i = 0; i < 65; i++) {
-      stars.push({
-        x: Math.random() * window.innerWidth,
-        y: Math.random() * window.innerHeight,
-        r: 0.9 + Math.random() * 1.8,
-        phase: Math.random() * Math.PI * 2
-      });
-    }
-
-    for (let i = 0; i < 24; i++) {
-      petals.push({
-        x: Math.random() * window.innerWidth,
-        y: Math.random() * window.innerHeight,
-        r: 3.5 + Math.random() * 4.5,
-        vx: -0.3 + Math.random() * 0.7,
-        vy: 0.4 + Math.random() * 0.85,
-        rot: Math.random() * Math.PI * 2,
-        vr: (Math.random() - 0.5) * 0.03,
-        alpha: 0.28 + Math.random() * 0.42
-      });
-    }
-
-    function spawnFirework(x, y, heartShape = false) {
-      const colors = ["#ff5e9c", "#ffd27d", "#ff8fbc", "#ffffff", "#c77dff"];
-      const count = heartShape ? 36 : 30;
-      for (let i = 0; i < count; i++) {
-        let vx, vy;
-        if (heartShape) {
-          const t = (Math.PI * 2 * i) / count;
-          vx = (16 * Math.pow(Math.sin(t), 3)) * 0.16;
-          vy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) * 0.16;
+      musicToggle.addEventListener('click', () => {
+        if (isMusicPlaying) {
+          music.pause();
+          updateMusicUI(false);
         } else {
-          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.2;
-          const speed = 1.6 + Math.random() * 4.2;
-          vx = Math.cos(angle) * speed;
-          vy = Math.sin(angle) * speed;
+          tryPlayMusic(false);
         }
-        fireworks.push({
-          x, y, vx, vy,
-          alpha: 1,
-          decay: 0.013 + Math.random() * 0.01,
-          color: colors[Math.floor(Math.random() * colors.length)],
-          size: 1.8 + Math.random() * 2.2
+      });
+
+      // Stage Navigation
+      function goToStage(num) {
+        currentStage = Math.max(1, Math.min(7, num));
+        stages.forEach((s, i) => {
+          s.classList.toggle('active', i + 1 === currentStage);
+          if (i + 1 === currentStage) s.scrollTop = 0;
         });
-      }
-    }
+        dots.forEach((d, i) => d.classList.toggle('active', i + 1 === currentStage));
 
-    let lastAutoFw = 0;
-    function animate(ts) {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-      // Stars
-      stars.forEach(s => {
-        const a = 0.2 + 0.55 * (0.5 + 0.5 * Math.sin(ts * 0.0022 + s.phase));
-        ctx.fillStyle = `rgba(255, 245, 248, ${a})`;
-        ctx.beginPath();
-        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-        ctx.fill();
-      });
-
-      // Petals
-      petals.forEach(p => {
-        p.x += p.vx + Math.sin(ts * 0.001 + p.rot) * 0.22;
-        p.y += p.vy;
-        p.rot += p.vr;
-        if (p.y > canvas.height + 16) { p.y = -12; p.x = Math.random() * canvas.width; }
-        if (p.x > canvas.width + 16) p.x = -12;
-        if (p.x < -16) p.x = canvas.width + 12;
-
-        ctx.save();
-        ctx.translate(p.x, p.y);
-        ctx.rotate(p.rot);
-        ctx.fillStyle = `rgba(255, 143, 188, ${p.alpha})`;
-        ctx.beginPath();
-        ctx.ellipse(0, 0, p.r, p.r * 0.55, 0, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
-      });
-
-      // Auto fireworks on Stage 7
-      if (state.stage === 7 && ts - lastAutoFw > 1300) {
-        lastAutoFw = ts;
-        spawnFirework(
-          canvas.width * (0.16 + Math.random() * 0.68),
-          canvas.height * (0.15 + Math.random() * 0.4),
-          Math.random() > 0.55
-        );
-      }
-
-      // Render firework particles
-      for (let i = fireworks.length - 1; i >= 0; i--) {
-        const f = fireworks[i];
-        f.x += f.vx;
-        f.y += f.vy;
-        f.vy += 0.032;
-        f.vx *= 0.985;
-        f.alpha -= f.decay;
-        if (f.alpha <= 0) {
-          fireworks.splice(i, 1);
-          continue;
+        if (currentStage === 7) {
+          launchFireworkBurst(window.innerWidth * 0.5, window.innerHeight * 0.3);
+          startAutoFireworks();
+        } else {
+          stopAutoFireworks();
         }
-        ctx.globalAlpha = f.alpha;
-        ctx.fillStyle = f.color;
-        ctx.beginPath();
-        ctx.arc(f.x, f.y, f.size, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.globalAlpha = 1;
       }
 
-      requestAnimationFrame(animate);
-    }
+      dots.forEach(dot => {
+        dot.addEventListener('click', () => goToStage(Number(dot.dataset.stage)));
+      });
 
-    // =========================================================================
-    // EVENT LISTENERS
-    // =========================================================================
-    document.getElementById("music-toggle").addEventListener("click", () => {
-      if (state.musicPlaying) stopMusic();
-      else startMusic();
-    });
+      // Countdown to New Year 2027
+      const targetDate = new Date('2027-01-01T00:00:00').getTime();
+      const cdDays = document.getElementById('cd-days');
+      const cdHours = document.getElementById('cd-hours');
+      const cdMins = document.getElementById('cd-mins');
+      const cdSecs = document.getElementById('cd-secs');
 
-    document.getElementById("unlock-btn").addEventListener("click", () => {
-      if (!state.musicPlaying) startMusic();
-      goToStage(2);
-    });
-    document.getElementById("to-envelope-btn").addEventListener("click", () => goToStage(3));
-    document.getElementById("envelope-trigger").addEventListener("click", openEnvelope);
-    document.getElementById("envelope-btn").addEventListener("click", openEnvelope);
-    document.getElementById("to-gallery-btn").addEventListener("click", () => goToStage(5));
-    document.getElementById("to-wishes-btn").addEventListener("click", () => goToStage(6));
-    document.getElementById("to-finale-btn").addEventListener("click", () => goToStage(7));
-    document.getElementById("replay-btn").addEventListener("click", (e) => {
-      e.stopPropagation();
-      goToStage(1);
-    });
+      function pad(n) { return String(n).padStart(2, '0'); }
 
-    document.getElementById("stage-7").addEventListener("click", (e) => {
-      if (e.target.closest("button")) return;
-      spawnFirework(e.clientX, e.clientY, true);
-    });
-
-    // Background & Customizer Modal
-    const custModal = document.getElementById("customizer-modal");
-    const custBtn = document.getElementById("customizer-btn");
-    custBtn.addEventListener("click", () => custModal.classList.add("open"));
-    document.getElementById("customizer-close").addEventListener("click", () => custModal.classList.remove("open"));
-    document.getElementById("customizer-done").addEventListener("click", () => custModal.classList.remove("open"));
-    custModal.addEventListener("click", (e) => {
-      if (e.target === custModal) custModal.classList.remove("open");
-    });
-
-    // Upload Background Photo
-    document.getElementById("bg-file-input").addEventListener("change", (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        setBackgroundPhoto(reader.result, file.name.slice(0, 18));
-        showToast("Background photo updated ✨");
-      };
-      reader.readAsDataURL(file);
-    });
-
-    // Overlay & Blur Sliders
-    document.getElementById("overlay-slider").addEventListener("input", (e) => {
-      const val = e.target.value;
-      document.documentElement.style.setProperty("--bg-overlay", (val / 100).toFixed(2));
-      document.getElementById("overlay-val").textContent = `${val}%`;
-    });
-
-    document.getElementById("blur-slider").addEventListener("input", (e) => {
-      const val = e.target.value;
-      document.documentElement.style.setProperty("--bg-blur", `${val}px`);
-      document.getElementById("blur-val").textContent = `${val}px`;
-    });
-
-    // Focus Position Toggle
-    const posCenter = document.getElementById("pos-center");
-    const posTop = document.getElementById("pos-top");
-    posCenter.addEventListener("click", () => {
-      document.documentElement.style.setProperty("--bg-pos", "center center");
-      posCenter.classList.add("active");
-      posTop.classList.remove("active");
-    });
-    posTop.addEventListener("click", () => {
-      document.documentElement.style.setProperty("--bg-pos", "center top");
-      posTop.classList.add("active");
-      posCenter.classList.remove("active");
-    });
-
-    // Reset Background Photo
-    document.getElementById("reset-bg-btn").addEventListener("click", () => {
-      bgLayer.classList.remove("has-photo");
-      bgLayer.style.backgroundImage = "";
-      document.getElementById("bg-status").textContent = "Default Sky";
-      document.getElementById("bg-file-input").value = "";
-      showToast("Reset to starry night sky");
-    });
-
-    // Presentation Mode (Hide Customizer Button)
-    document.getElementById("presentation-btn").addEventListener("click", () => {
-      custBtn.classList.add("hidden-btn");
-      custModal.classList.remove("open");
-      showToast("Presentation Mode on (refresh to show button)");
-    });
-
-    // Custom MP3 Upload
-    document.getElementById("music-file-input").addEventListener("change", (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const url = URL.createObjectURL(file);
-      if (state.customAudio) state.customAudio.pause();
-      state.customAudio = new Audio(url);
-      state.customAudio.loop = true;
-      if (state.musicPlaying) {
-        if (melodyTimer) { clearInterval(melodyTimer); melodyTimer = null; }
-        state.customAudio.play().catch(() => {});
+      function updateCountdown() {
+        const now = Date.now();
+        const diff = Math.max(0, targetDate - now);
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const mins = Math.floor((diff / (1000 * 60)) % 60);
+        const secs = Math.floor((diff / 1000) % 60);
+        cdDays.textContent = pad(days);
+        cdHours.textContent = pad(hours);
+        cdMins.textContent = pad(mins);
+        cdSecs.textContent = pad(secs);
       }
-      showToast("Custom music loaded ♫");
-    });
 
-    // Polaroid Photo Upload
-    document.getElementById("polaroid-file-input").addEventListener("change", (e) => {
-      const file = e.target.files[0];
-      if (!file || state.activePolaroidSlot === null) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        state.polaroidPhotos[state.activePolaroidSlot] = reader.result;
-        renderGallery();
-        showToast("Photo added to Polaroid ❤️");
-      };
-      reader.readAsDataURL(file);
-      e.target.value = "";
-    });
-
-    // Lightbox Close
-    const lbModal = document.getElementById("lightbox-modal");
-    document.getElementById("lightbox-close").addEventListener("click", () => lbModal.classList.remove("open"));
-    lbModal.addEventListener("click", (e) => {
-      if (e.target === lbModal) lbModal.classList.remove("open");
-    });
-
-    window.addEventListener("resize", resizeCanvas);
-
-    // Initialize on Window Load
-    window.onload = function () {
-      applyConfigNames();
-      tryAutoLoadBackground();
-      resizeCanvas();
-      renderGallery();
-      renderWishes();
-      renderProgressDots();
       updateCountdown();
       setInterval(updateCountdown, 1000);
-      requestAnimationFrame(animate);
-    };
+
+      // Button Flows
+      document.getElementById('unlock-btn').addEventListener('click', () => {
+        tryPlayMusic(true);
+        goToStage(2);
+      });
+
+      document.getElementById('to-envelope-btn').addEventListener('click', () => goToStage(3));
+      document.getElementById('to-gallery-btn').addEventListener('click', () => goToStage(5));
+      document.getElementById('to-wishes-btn').addEventListener('click', () => goToStage(6));
+      document.getElementById('to-finale-btn').addEventListener('click', () => goToStage(7));
+      document.getElementById('replay-btn').addEventListener('click', () => {
+        document.getElementById('envelope-3d').classList.remove('opened');
+        envelopeOpened = false;
+        document.querySelectorAll('.flip-card').forEach(c => c.classList.remove('flipped'));
+        goToStage(1);
+      });
+
+      // Stage 3: Envelope Interaction
+      const envScene = document.getElementById('envelope-scene');
+      const env3d = document.getElementById('envelope-3d');
+      const openLetterBtn = document.getElementById('open-letter-btn');
+      let envelopeOpened = false;
+
+      function spawnSealBurst() {
+        const rect = envScene.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        const symbols = ['✨', '♥', '✦', '💖'];
+        for (let i = 0; i < 16; i++) {
+          const el = document.createElement('span');
+          el.className = 'seal-particle';
+          el.textContent = symbols[i % symbols.length];
+          el.style.left = cx + 'px';
+          el.style.top = cy + 'px';
+          document.body.appendChild(el);
+          const angle = (Math.PI * 2 * i) / 16 + (Math.random() - 0.5) * 0.3;
+          const dist = 60 + Math.random() * 90;
+          requestAnimationFrame(() => {
+            el.style.transform = `translate(${Math.cos(angle) * dist}px, ${Math.sin(angle) * dist}px) scale(0.8)`;
+            el.style.opacity = '0';
+          });
+          setTimeout(() => el.remove(), 950);
+        }
+      }
+
+      function openEnvelope() {
+        if (!envelopeOpened) {
+          envelopeOpened = true;
+          env3d.classList.add('opened');
+          spawnSealBurst();
+          setTimeout(() => goToStage(4), 1200);
+        } else {
+          goToStage(4);
+        }
+      }
+
+      envScene.addEventListener('click', openEnvelope);
+      openLetterBtn.addEventListener('click', openEnvelope);
+
+      // Stage 5: Polaroid Lightbox
+      const lightbox = document.getElementById('lightbox-modal');
+      const lightboxImg = document.getElementById('lightbox-img');
+      const lightboxCaption = document.getElementById('lightbox-caption');
+      const lightboxClose = document.getElementById('lightbox-close');
+
+      document.querySelectorAll('.polaroid-frame').forEach(frame => {
+        frame.addEventListener('click', () => {
+          lightboxImg.src = frame.dataset.src;
+          lightboxCaption.textContent = frame.dataset.caption;
+          lightbox.classList.add('open');
+        });
+      });
+
+      function closeLightbox() { lightbox.classList.remove('open'); }
+      lightboxClose.addEventListener('click', closeLightbox);
+      lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+
+      // Stage 6: Flip Cards
+      document.querySelectorAll('.flip-card').forEach(card => {
+        card.addEventListener('click', () => card.classList.toggle('flipped'));
+      });
+
+      // Ambient Stars, Floating Petals & Fireworks Canvas
+      const canvas = document.getElementById('ambient-canvas');
+      const ctx = canvas.getContext('2d');
+      let W = canvas.width = window.innerWidth;
+      let H = canvas.height = window.innerHeight;
+
+      window.addEventListener('resize', () => {
+        W = canvas.width = window.innerWidth;
+        H = canvas.height = window.innerHeight;
+      });
+
+      const stars = Array.from({ length: 70 }, () => ({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        r: Math.random() * 1.6 + 0.4,
+        a: Math.random() * Math.PI * 2,
+        s: Math.random() * 0.02 + 0.008
+      }));
+
+      const petals = Array.from({ length: 18 }, () => ({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        r: Math.random() * 4 + 3,
+        vx: (Math.random() - 0.5) * 0.5,
+        vy: Math.random() * 0.6 + 0.35,
+        rot: Math.random() * Math.PI * 2,
+        vr: (Math.random() - 0.5) * 0.03
+      }));
+
+      const sparks = [];
+      const colors = ['#ff5e9c', '#ffd27d', '#ff8fbc', '#fff5f8', '#b983ff'];
+
+      function launchFireworkBurst(x, y) {
+        const count = 42;
+        const baseColor = colors[Math.floor(Math.random() * colors.length)];
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.15;
+          const speed = Math.random() * 3.8 + 1.4;
+          sparks.push({
+            x, y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            alpha: 1,
+            decay: Math.random() * 0.015 + 0.012,
+            color: Math.random() > 0.3 ? baseColor : '#ffd27d',
+            size: Math.random() * 2.4 + 1.2
+          });
+        }
+      }
+
+      function startAutoFireworks() {
+        stopAutoFireworks();
+        fireworksTimer = setInterval(() => {
+          launchFireworkBurst(
+            W * (0.18 + Math.random() * 0.64),
+            H * (0.15 + Math.random() * 0.45)
+          );
+        }, 1400);
+      }
+
+      function stopAutoFireworks() {
+        if (fireworksTimer) {
+          clearInterval(fireworksTimer);
+          fireworksTimer = null;
+        }
+      }
+
+      document.getElementById('stage-7').addEventListener('click', (e) => {
+        if (e.target.closest('button')) return;
+        launchFireworkBurst(e.clientX, e.clientY);
+      });
+
+      function animate() {
+        ctx.clearRect(0, 0, W, H);
+
+        // Twinkling Stars
+        for (const st of stars) {
+          st.a += st.s;
+          const alpha = 0.25 + 0.65 * Math.abs(Math.sin(st.a));
+          ctx.fillStyle = `rgba(255, 245, 248, ${alpha})`;
+          ctx.beginPath();
+          ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Drifting Petals
+        for (const p of petals) {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vr;
+          if (p.y > H + 12) { p.y = -12; p.x = Math.random() * W; }
+          if (p.x < -12) p.x = W + 12;
+          if (p.x > W + 12) p.x = -12;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = 'rgba(255, 143, 188, 0.35)';
+          ctx.beginPath();
+          ctx.ellipse(0, 0, p.r, p.r * 0.55, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // Fireworks Sparks
+        for (let i = sparks.length - 1; i >= 0; i--) {
+          const sp = sparks[i];
+          sp.x += sp.vx;
+          sp.y += sp.vy;
+          sp.vy += 0.04;
+          sp.alpha -= sp.decay;
+          if (sp.alpha <= 0) {
+            sparks.splice(i, 1);
+            continue;
+          }
+          ctx.globalAlpha = sp.alpha;
+          ctx.fillStyle = sp.color;
+          ctx.beginPath();
+          ctx.arc(sp.x, sp.y, sp.size, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+
+        requestAnimationFrame(animate);
+      }
+
+      animate();
+    })();
   </script>
 </body>
 </html>
